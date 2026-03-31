@@ -1,0 +1,75 @@
+[gd_scene load_steps=14 format=3 uid="uid://3nawa44tv6pf"]
+
+[ext_resource type="Script" uid="uid://deiel6akfmskc" path="res://Entities/NPC_Cars/NPC_Sedan_Car_RigidBody/npc_sedan_car_yellow.gd" id="1_jmab7"]
+[ext_resource type="PackedScene" uid="uid://5trw8hukxpao" path="res://Entities/EntityComponents/Npc_Drive_Component_Rigid/npc_drive_component_rigid.tscn" id="2_lv7q2"]
+[ext_resource type="Resource" uid="uid://b7lnd82emil6h" path="res://Resources/npc_sedan_yellow_drive_properties_rigid.tres" id="3_vov7v"]
+[ext_resource type="Script" uid="uid://bch5ctrqwka4i" path="res://Entities/EntityComponents/Pool_Component/pool_component.gd" id="3_wr1q8"]
+[ext_resource type="Script" uid="uid://cgo06iefwd7xi" path="res://Entities/EntityComponents/Npc_Crash_Component/npc_crash_component.gd" id="5_jmab7"]
+[ext_resource type="PackedScene" uid="uid://bhvboj12aykx6" path="res://Entities/EntityComponents/Crash_Detector_Component/crash_detector_component.tscn" id="6_u5dca"]
+[ext_resource type="Texture2D" uid="uid://b1sdkjpp7c3kq" path="res://Assets/Textures/cars/cars_right_facing.png" id="7_u5dca"]
+[ext_resource type="PackedScene" uid="uid://dca411ictb2ay" path="res://Entities/EntityComponents/Crash_Detectable_Component/crash_detectable_component.tscn" id="7_vov7v"]
+[ext_resource type="PackedScene" uid="uid://ku2gnkx4xrlx" path="res://SpawnPoints/SpawnPointDetectable/spawn_point_detectable.tscn" id="8_l73kc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vov7v"]
+radius = 13.0
+height = 46.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_l73kc"]
+radius = 13.0
+height = 46.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_eok52"]
+radius = 13.0
+height = 46.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l73kc"]
+size = Vector2(176, 16)
+
+[node name="NpcSedanCar" type="RigidBody2D"]
+rotation = -1.5707964
+script = ExtResource("1_jmab7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_vov7v")
+
+[node name="EntityComponents" type="Node2D" parent="."]
+
+[node name="NpcDriveComponent" parent="EntityComponents" instance=ExtResource("2_lv7q2")]
+npc_drive_properties = ExtResource("3_vov7v")
+
+[node name="NpcCrashComponent" type="Node" parent="EntityComponents"]
+script = ExtResource("5_jmab7")
+npc_drive_properties = ExtResource("3_vov7v")
+metadata/_custom_type_script = "uid://cgo06iefwd7xi"
+
+[node name="PoolComponent" type="Node" parent="EntityComponents"]
+script = ExtResource("3_wr1q8")
+metadata/_custom_type_script = "uid://bch5ctrqwka4i"
+
+[node name="CrashDetectorComponent" parent="EntityComponents" node_paths=PackedStringArray("crash_detectable_sibling") instance=ExtResource("6_u5dca")]
+crash_detectable_sibling = NodePath("../CrashDetectableComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/CrashDetectorComponent"]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_l73kc")
+
+[node name="CrashDetectableComponent" parent="EntityComponents" instance=ExtResource("7_vov7v")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/CrashDetectableComponent"]
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_eok52")
+
+[node name="SpawnPointDetectable" parent="EntityComponents" instance=ExtResource("8_l73kc")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/SpawnPointDetectable"]
+shape = SubResource("RectangleShape2D_l73kc")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("7_u5dca")
+region_enabled = true
+region_rect = Rect2(156, 257, 43, 26)
+
+[connection signal="activated" from="EntityComponents/PoolComponent" to="." method="_on_pool_component_activated"]
+[connection signal="deactivated" from="EntityComponents/PoolComponent" to="." method="_on_pool_component_deactivated"]
+[connection signal="crash_detected" from="EntityComponents/CrashDetectorComponent" to="." method="_on_crash_detector_component_crash_detected"]

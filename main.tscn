@@ -1,0 +1,64 @@
+[gd_scene load_steps=12 format=3 uid="uid://dsgtk6fkgwodf"]
+
+[ext_resource type="PackedScene" uid="uid://ba0x2kqnthrvl" path="res://road.tscn" id="1_h2yge"]
+[ext_resource type="Script" uid="uid://b6eqgrcmukoho" path="res://level_test.gd" id="1_kek77"]
+[ext_resource type="PackedScene" uid="uid://b6nhaq3g8ufyu" path="res://Entities/SpeedOMeter/speed_o_meter.tscn" id="3_h2yge"]
+[ext_resource type="PackedScene" uid="uid://ce8nisss074kx" path="res://Entities/PlayerCar/PlayerCar.tscn" id="4_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://cpll8pxanbfl8" path="res://Entities/EntityComponents/Entity_pool/entity_pool.tscn" id="5_5vw27"]
+[ext_resource type="PackedScene" uid="uid://c7ic1sypcuqy2" path="res://Entities/Collectables/Cash/cash_5.tscn" id="5_efxa6"]
+[ext_resource type="PackedScene" uid="uid://ds3alcvwnvskf" path="res://Entities/Collectables/Cash/cash_10.tscn" id="6_kek77"]
+[ext_resource type="PackedScene" uid="uid://btrd1dcsabbor" path="res://UI/InventoryUI/inventory_ui.tscn" id="7_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dyqxppt51krww" path="res://Entities/NPC_Cars/NPC_Sedan_Cars/npc_sedan_car_yellow.tscn" id="7_efxa6"]
+[ext_resource type="PackedScene" uid="uid://chbfp2cf4785d" path="res://SpawnPoints/SpawnPoints/spawn_points.tscn" id="10_4c57u"]
+[ext_resource type="AudioStream" uid="uid://btjkdcvegkmaf" path="res://Assets/Audio/Music/DavidKBD - Pink Bloom Pack - 01 - Pink Bloom.ogg" id="10_efxa6"]
+
+[node name="main" type="Node2D"]
+
+[node name="LevelTest" type="Node2D" parent="."]
+script = ExtResource("1_kek77")
+
+[node name="Road" parent="." instance=ExtResource("1_h2yge")]
+metadata/_edit_lock_ = true
+
+[node name="PlayerCar" parent="." instance=ExtResource("4_1bvp3")]
+position = Vector2(160, 480)
+
+[node name="Collectables" type="Node2D" parent="."]
+metadata/_edit_lock_ = true
+
+[node name="EntityPool_Cash5" parent="Collectables" node_paths=PackedStringArray("spawn_points") instance=ExtResource("5_5vw27")]
+item = ExtResource("5_efxa6")
+spawn_points = NodePath("../../SpawnPoints")
+spawn_time_min = 5.0
+spawn_time_max = 10.0
+
+[node name="EntityPool_Cash10" parent="Collectables" node_paths=PackedStringArray("spawn_points") instance=ExtResource("5_5vw27")]
+item = ExtResource("6_kek77")
+storage_size = 30
+spawn_points = NodePath("../../SpawnPoints")
+spawn_time_min = 8.0
+spawn_time_max = 20.0
+
+[node name="NPCS" type="Node2D" parent="."]
+
+[node name="EntityPool_Npc_Car_Yellow" parent="NPCS" node_paths=PackedStringArray("spawn_points") instance=ExtResource("5_5vw27")]
+item = ExtResource("7_efxa6")
+spawn_points = NodePath("../../SpawnPoints")
+spawn_time_min = 0.2
+spawn_time_max = 0.6
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="SpeedOMeter" parent="UI" instance=ExtResource("3_h2yge")]
+position = Vector2(48, 48.00006)
+
+[node name="InventoryUi" parent="UI" instance=ExtResource("7_5vw27")]
+
+[node name="SpawnPoints" parent="." instance=ExtResource("10_4c57u")]
+position = Vector2(0, 392)
+monitorable = false
+
+[node name="DavidKbdPinkBloomPack01PinkBloom" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("10_efxa6")
+pitch_scale = 0.8
+autoplay = true

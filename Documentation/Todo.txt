@@ -1,0 +1,3 @@
+- Add collision impact to player car.
+- Cash collected text effect is not working. Fix it using the test_scene.
+- Crashing into all cars doesnt give you cash, add vehicles that are carrying cash.

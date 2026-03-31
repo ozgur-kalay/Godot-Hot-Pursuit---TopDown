@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3 uid="uid://b6nhaq3g8ufyu"]
+
+[ext_resource type="Texture2D" uid="uid://cn4cnnv2nrb7k" path="res://Assets/Textures/Speed_back.png" id="1_3s6ef"]
+[ext_resource type="Script" uid="uid://clvljsks143gp" path="res://Entities/SpeedOMeter/speed_o_meter.gd" id="1_fso0h"]
+[ext_resource type="Resource" uid="uid://64i8jbrrntaf" path="res://Resources/player_drive_properties.tres" id="2_2nym6"]
+[ext_resource type="Texture2D" uid="uid://d17us6rftqsh1" path="res://Assets/Textures/Speed_arm.png" id="2_fso0h"]
+
+[node name="SpeedOMeter" type="Node2D"]
+modulate = Color(1, 1, 1, 0.6862745)
+scale = Vector2(0.2, 0.2)
+script = ExtResource("1_fso0h")
+player_car_drive_props = ExtResource("2_2nym6")
+
+[node name="SpeedBack" type="Sprite2D" parent="."]
+texture = ExtResource("1_3s6ef")
+
+[node name="SpeedArm" type="Sprite2D" parent="."]
+texture = ExtResource("2_fso0h")
+offset = Vector2(0, 85)
+
+[node name="SpeedDigital" type="Label" parent="."]
+offset_right = 159.99998
+offset_bottom = 119.999985
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1

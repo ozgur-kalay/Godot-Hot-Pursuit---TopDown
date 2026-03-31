@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3 uid="uid://cm6l314eahwdr"]
+
+[ext_resource type="Script" uid="uid://licyq42syyic" path="res://Entities/EntityComponents/Npc_Pass_Detector/npc_pass_detector.gd" id="1_mtmvr"]
+
+[node name="NpcPassDetector" type="Area2D"]
+collision_layer = 2048
+collision_mask = 1024
+script = ExtResource("1_mtmvr")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

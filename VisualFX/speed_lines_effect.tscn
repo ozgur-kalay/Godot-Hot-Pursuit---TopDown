@@ -1,0 +1,17 @@
+[gd_scene load_steps=6 format=3 uid="uid://dsj4vuekqrus4"]
+
+[ext_resource type="Shader" uid="uid://crtxoieale433" path="res://Shaders/scroll.gdshader" id="1_3lfq4"]
+[ext_resource type="Texture2D" uid="uid://bwp8nx8jgiwu7" path="res://Assets/Textures/Speed_lines.png" id="2_lp8dh"]
+[ext_resource type="Script" uid="uid://dulrcmihwb7pe" path="res://VisualFX/speed_lines_effect.gd" id="3_y7ok7"]
+[ext_resource type="Resource" uid="uid://64i8jbrrntaf" path="res://Resources/player_drive_properties.tres" id="4_w1khb"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_272bh"]
+shader = ExtResource("1_3lfq4")
+shader_parameter/scroll_offset = 0.0
+
+[node name="SpeedLinesEffect" type="Sprite2D"]
+material = SubResource("ShaderMaterial_272bh")
+texture = ExtResource("2_lp8dh")
+offset = Vector2(160, 320)
+script = ExtResource("3_y7ok7")
+player_drive_properties = ExtResource("4_w1khb")

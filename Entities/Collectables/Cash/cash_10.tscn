@@ -1,0 +1,58 @@
+[gd_scene load_steps=10 format=3 uid="uid://ds3alcvwnvskf"]
+
+[ext_resource type="Texture2D" uid="uid://qrt14cf75jk1" path="res://Assets/Textures/Zxgly Icons/Currency/Cash/Cash 1st Outline 32x32px.png" id="1_3fb7p"]
+[ext_resource type="PackedScene" uid="uid://dye6ivoc4ls0c" path="res://Entities/EntityComponents/Collectable_Component/collectable_component.tscn" id="2_ui7hh"]
+[ext_resource type="Resource" uid="uid://b6axqjev50auu" path="res://Resources/cash10_collectable_value_properties.tres" id="3_mrvjg"]
+[ext_resource type="Script" uid="uid://bch5ctrqwka4i" path="res://Entities/EntityComponents/Pool_Component/pool_component.gd" id="5_i1j6j"]
+[ext_resource type="Script" uid="uid://5pxr0oo2msb0" path="res://Entities/EntityComponents/Collectable_drive_component/collectable_drive_component.gd" id="5_mrvjg"]
+[ext_resource type="Resource" uid="uid://c4swuk2oisv1j" path="res://Resources/cash10_drive_properties.tres" id="6_mrvjg"]
+[ext_resource type="PackedScene" uid="uid://ku2gnkx4xrlx" path="res://SpawnPoints/SpawnPointDetectable/spawn_point_detectable.tscn" id="7_n1sbj"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gyrrr"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_03fqe"]
+radius = 24.0
+
+[node name="Cash_10" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_3fb7p")
+
+[node name="EntityComponents" type="Node2D" parent="."]
+
+[node name="CollectableComponent" parent="EntityComponents" node_paths=PackedStringArray("client", "custom_callable_client") instance=ExtResource("2_ui7hh")]
+client = NodePath("../..")
+collectable_type = 1
+collectable_effect = 1
+collectable_value_properties = ExtResource("3_mrvjg")
+custom_callable_client = NodePath("../PoolComponent")
+custom_callable = &"deactivate"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/CollectableComponent"]
+shape = SubResource("CircleShape2D_gyrrr")
+
+[node name="PoolComponent" type="Node" parent="EntityComponents" node_paths=PackedStringArray("client")]
+script = ExtResource("5_i1j6j")
+client = NodePath("../..")
+metadata/_custom_type_script = "uid://bch5ctrqwka4i"
+
+[node name="CollectableDriveComponent" type="Node" parent="EntityComponents"]
+script = ExtResource("5_mrvjg")
+collectable_drive_properties = ExtResource("6_mrvjg")
+metadata/_custom_type_script = "uid://5pxr0oo2msb0"
+
+[node name="SpawnPointDetectable" parent="EntityComponents" instance=ExtResource("7_n1sbj")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/SpawnPointDetectable"]
+shape = SubResource("CircleShape2D_03fqe")
+
+[node name="Label" type="Label" parent="."]
+offset_left = -16.0
+offset_top = -32.0
+offset_right = 12.0
+offset_bottom = -9.0
+text = "$10"
+horizontal_alignment = 1
+vertical_alignment = 1

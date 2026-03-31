@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="NpcDriveProperties" load_steps=2 format=3 uid="uid://b7lnd82emil6h"]
+
+[ext_resource type="Script" uid="uid://58u4jix6ogn3" path="res://Resources/Res_Scripts/npc_drive_properties_rigid.gd" id="1_t5jxf"]
+
+[resource]
+script = ExtResource("1_t5jxf")
+speed = 5000.0
+mass = 2.0
+metadata/_custom_type_script = "uid://58u4jix6ogn3"

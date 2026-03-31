@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://c87ke38j1vbmk"]
+
+[ext_resource type="Script" uid="uid://bch5ctrqwka4i" path="res://Entities/EntityComponents/Pool_Component/pool_component.gd" id="1_jdffl"]
+
+[node name="PoolComponent" type="Node"]
+script = ExtResource("1_jdffl")

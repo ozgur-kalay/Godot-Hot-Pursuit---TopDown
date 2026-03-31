@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://bdc40742obsrx"]
+
+[ext_resource type="Script" uid="uid://bso5imkvru24e" path="res://Entities/PickUpTexts/cash_pick_up_text.gd" id="1_qcs4g"]
+[ext_resource type="Resource" uid="uid://dwuqwesc4dcme" path="res://Resources/player_inventory.tres" id="2_613j8"]
+[ext_resource type="PackedScene" uid="uid://c87ke38j1vbmk" path="res://Entities/EntityComponents/Pool_Component/pool_component.tscn" id="3_613j8"]
+
+[node name="CashPickUpText" type="Node2D"]
+script = ExtResource("1_qcs4g")
+player_inventory = ExtResource("2_613j8")
+show_on_start = false
+
+[node name="Label" type="Label" parent="."]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+theme_override_font_sizes/font_size = 20
+text = "$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PoolComponent" parent="." instance=ExtResource("3_613j8")]
+
+[connection signal="activated" from="PoolComponent" to="." method="_on_pool_component_activated"]

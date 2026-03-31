@@ -1,0 +1,28 @@
+[gd_scene load_steps=6 format=3 uid="uid://bp3teb42e5d3s"]
+
+[ext_resource type="Texture2D" uid="uid://qrt14cf75jk1" path="res://Assets/Textures/Zxgly Icons/Currency/Cash/Cash 1st Outline 32x32px.png" id="1_mbfkn"]
+[ext_resource type="PackedScene" uid="uid://dye6ivoc4ls0c" path="res://Entities/EntityComponents/Collectable_Component/collectable_component.tscn" id="2_xotro"]
+[ext_resource type="Resource" uid="uid://4xgdimjkuqjx" path="res://Resources/cash20_collectable_value_properties.tres" id="3_mbfkn"]
+[ext_resource type="PackedScene" uid="uid://5trw8hukxpao" path="res://Entities/EntityComponents/Npc_Drive_Component_Rigid/npc_drive_component_rigid.tscn" id="4_f1olk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_gyrrr"]
+radius = 16.0
+
+[node name="Cash_20" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("1_mbfkn")
+
+[node name="EntityComponents" type="Node2D" parent="."]
+
+[node name="CollectableComponent" parent="EntityComponents" node_paths=PackedStringArray("client") instance=ExtResource("2_xotro")]
+client = NodePath("../..")
+collectable_type = 1
+collectable_value = ExtResource("3_mbfkn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/CollectableComponent"]
+shape = SubResource("CircleShape2D_gyrrr")
+
+[node name="ScrollComponent" parent="EntityComponents" node_paths=PackedStringArray("client") instance=ExtResource("4_f1olk")]
+client = NodePath("../..")

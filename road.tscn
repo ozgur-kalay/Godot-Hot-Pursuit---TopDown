@@ -1,0 +1,18 @@
+[gd_scene load_steps=6 format=3 uid="uid://ba0x2kqnthrvl"]
+
+[ext_resource type="Shader" uid="uid://crtxoieale433" path="res://Shaders/scroll.gdshader" id="1_3veuu"]
+[ext_resource type="Texture2D" uid="uid://ko7vpca5ed1m" path="res://Assets/Textures/Road.png" id="2_bpeel"]
+[ext_resource type="Script" uid="uid://esa1a1c562g4" path="res://road.gd" id="3_bpeel"]
+[ext_resource type="Resource" uid="uid://64i8jbrrntaf" path="res://Resources/player_drive_properties.tres" id="4_twbfo"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_1bvp3"]
+shader = ExtResource("1_3veuu")
+shader_parameter/scroll_offset = 0.0
+
+[node name="Road" type="Sprite2D"]
+material = SubResource("ShaderMaterial_1bvp3")
+scale = Vector2(0.99999994, 1.0000001)
+texture = ExtResource("2_bpeel")
+offset = Vector2(160, 320)
+script = ExtResource("3_bpeel")
+player_drive_properties = ExtResource("4_twbfo")

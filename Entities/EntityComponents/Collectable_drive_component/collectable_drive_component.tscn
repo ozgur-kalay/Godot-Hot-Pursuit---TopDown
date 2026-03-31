@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://bccu3q1fcatmn"]
+
+[ext_resource type="Script" uid="uid://5pxr0oo2msb0" path="res://Entities/EntityComponents/Collectable_drive_component/collectable_drive_component.gd" id="1_kovj5"]
+
+[node name="CollectableDriveComponent" type="Node"]
+script = ExtResource("1_kovj5")

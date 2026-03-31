@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="PlayerInventory" load_steps=2 format=3 uid="uid://dwuqwesc4dcme"]
+
+[ext_resource type="Script" uid="uid://d4b60g1l807f1" path="res://Resources/Res_Scripts/player_inventory.gd" id="1_2ps2c"]
+
+[resource]
+script = ExtResource("1_2ps2c")
+metadata/_custom_type_script = "uid://d4b60g1l807f1"

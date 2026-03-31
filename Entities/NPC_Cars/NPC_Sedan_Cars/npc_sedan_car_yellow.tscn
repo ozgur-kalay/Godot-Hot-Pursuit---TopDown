@@ -1,0 +1,46 @@
+[gd_scene load_steps=11 format=3 uid="uid://dyqxppt51krww"]
+
+[ext_resource type="Script" uid="uid://ceniqp8r42vmh" path="res://Entities/NPC_Cars/NPC_Sedan_Cars/npc_sedan_car_yellow.gd" id="1_spkk5"]
+[ext_resource type="PackedScene" uid="uid://kfjitai4wonq" path="res://Entities/EntityComponents/Crash_Detection_Component/crash_detection_component.tscn" id="2_1y1i6"]
+[ext_resource type="Texture2D" uid="uid://b1sdkjpp7c3kq" path="res://Assets/Textures/cars/cars_right_facing.png" id="2_frhfh"]
+[ext_resource type="PackedScene" uid="uid://c87ke38j1vbmk" path="res://Entities/EntityComponents/Pool_Component/pool_component.tscn" id="4_pc6ju"]
+[ext_resource type="PackedScene" uid="uid://ku2gnkx4xrlx" path="res://SpawnPoints/SpawnPointDetectable/spawn_point_detectable.tscn" id="5_dty5v"]
+[ext_resource type="PackedScene" uid="uid://b2sbxq5fxcjq" path="res://Entities/EntityComponents/Npc_Drive_Component/npc_drive_component.tscn" id="6_ebp5n"]
+[ext_resource type="Script" uid="uid://kt26mhd3ufh3" path="res://Resources/Res_Scripts/npc_drive_properties.gd" id="7_42yib"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pc6ju"]
+radius = 12.0
+height = 44.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f8x16"]
+size = Vector2(20, 136)
+
+[sub_resource type="Resource" id="Resource_ebp5n"]
+script = ExtResource("7_42yib")
+metadata/_custom_type_script = "uid://kt26mhd3ufh3"
+
+[node name="NpcSedanCarYellow" type="Node2D"]
+script = ExtResource("1_spkk5")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = -1.5707964
+texture = ExtResource("2_frhfh")
+region_enabled = true
+region_rect = Rect2(158, 205, 43, 26)
+
+[node name="EntityComponents" type="Node2D" parent="."]
+
+[node name="CrashDetectionComponent" parent="EntityComponents" instance=ExtResource("2_1y1i6")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/CrashDetectionComponent"]
+shape = SubResource("CapsuleShape2D_pc6ju")
+
+[node name="PoolComponent" parent="EntityComponents" instance=ExtResource("4_pc6ju")]
+
+[node name="SpawnPointDetectable" parent="EntityComponents" instance=ExtResource("5_dty5v")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/SpawnPointDetectable"]
+shape = SubResource("RectangleShape2D_f8x16")
+
+[node name="NpcDriveComponent" parent="EntityComponents" instance=ExtResource("6_ebp5n")]
+npc_drive_properties = SubResource("Resource_ebp5n")

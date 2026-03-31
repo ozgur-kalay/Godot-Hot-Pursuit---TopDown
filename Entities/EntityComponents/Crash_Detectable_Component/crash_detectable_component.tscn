@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://dca411ictb2ay"]
+
+[ext_resource type="Script" uid="uid://c2bh7wfwrpn82" path="res://Entities/EntityComponents/Crash_Detectable_Component/crash_detectable_component.gd" id="1_kicw2"]
+
+[node name="CrashDetectableComponent" type="Area2D"]
+collision_layer = 16
+collision_mask = 32
+script = ExtResource("1_kicw2")

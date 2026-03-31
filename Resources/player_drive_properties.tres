@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="PlayerDriveProperties" load_steps=2 format=3 uid="uid://64i8jbrrntaf"]
+
+[ext_resource type="Script" uid="uid://cpss7qo4dgk0s" path="res://Resources/Res_Scripts/player_drive_properties.gd" id="1_ghx3g"]
+
+[resource]
+script = ExtResource("1_ghx3g")
+max_speed = 5.0
+accel_rate = 1.5
+decel_rate = 0.8
+steering_accel = 500.0
+metadata/_custom_type_script = "uid://cpss7qo4dgk0s"

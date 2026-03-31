@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://5trw8hukxpao"]
+
+[ext_resource type="Script" uid="uid://bf47ao0vi5ur1" path="res://Entities/EntityComponents/Npc_Drive_Component_Rigid/npc_drive_component_rigid.gd" id="1_3blyb"]
+
+[node name="NpcDriveComponent" type="Node2D"]
+script = ExtResource("1_3blyb")
+
+[node name="DirectionMarker" type="Marker2D" parent="."]
+position = Vector2(50, 0)

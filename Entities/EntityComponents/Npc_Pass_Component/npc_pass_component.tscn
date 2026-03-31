@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://c60casno5jdk5"]
+
+[ext_resource type="Script" uid="uid://bfwb56xq5r73k" path="res://Entities/EntityComponents/Npc_Pass_Component/npc_pass_component.gd" id="1_l2epl"]
+
+[node name="NpcPassComponent" type="Area2D"]
+collision_layer = 1024
+collision_mask = 2048
+monitoring = false
+script = ExtResource("1_l2epl")

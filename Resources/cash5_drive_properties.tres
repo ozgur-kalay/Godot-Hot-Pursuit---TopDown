@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CollectableDriveProperties" load_steps=2 format=3 uid="uid://dlq6xq56x4qe6"]
+
+[ext_resource type="Script" uid="uid://xgfrovb2i7i3" path="res://Resources/Res_Scripts/collectable_drive_properties.gd" id="1_4h05u"]
+
+[resource]
+script = ExtResource("1_4h05u")
+metadata/_custom_type_script = "uid://xgfrovb2i7i3"

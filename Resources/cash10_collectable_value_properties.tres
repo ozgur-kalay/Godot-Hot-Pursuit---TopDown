@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="CollectableValueProperties" load_steps=2 format=3 uid="uid://b6axqjev50auu"]
+
+[ext_resource type="Script" uid="uid://bx8ptnkv4rvrg" path="res://Resources/Res_Scripts/collectable_value_properties.gd" id="1_nmh7r"]
+
+[resource]
+script = ExtResource("1_nmh7r")
+value = 10
+metadata/_custom_type_script = "uid://bx8ptnkv4rvrg"

@@ -1,0 +1,69 @@
+[gd_scene load_steps=14 format=3 uid="uid://ce8nisss074kx"]
+
+[ext_resource type="Script" uid="uid://blddkyfvk3s4d" path="res://Entities/PlayerCar/player_car.gd" id="1_bk2pb"]
+[ext_resource type="Resource" uid="uid://64i8jbrrntaf" path="res://Resources/player_drive_properties.tres" id="2_qisp1"]
+[ext_resource type="Texture2D" uid="uid://c6xuek4m7hu0l" path="res://Assets/Textures/PlayerCar/SportsCar-Sheet.png" id="3_to3pb"]
+[ext_resource type="PackedScene" uid="uid://c4hfr8jjjyglb" path="res://Entities/EntityComponents/Collector_Component/collector_component.tscn" id="4_r43so"]
+[ext_resource type="PackedScene" uid="uid://cm6l314eahwdr" path="res://Entities/EntityComponents/Npc_Pass_Detector/npc_pass_detector.tscn" id="5_3tkcc"]
+[ext_resource type="PackedScene" uid="uid://cpll8pxanbfl8" path="res://Entities/EntityComponents/Entity_pool/entity_pool.tscn" id="6_sr5ej"]
+[ext_resource type="PackedScene" uid="uid://bdc40742obsrx" path="res://Entities/PickUpTexts/cash_pick_up_text.tscn" id="7_87b2r"]
+[ext_resource type="PackedScene" uid="uid://kfjitai4wonq" path="res://Entities/EntityComponents/Crash_Detection_Component/crash_detection_component.tscn" id="8_1r0xw"]
+[ext_resource type="Script" uid="uid://dkp8prseiori5" path="res://Entities/PlayerCar/player_test_component.gd" id="9_1r0xw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r43so"]
+radius = 16.0
+height = 64.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebwng"]
+size = Vector2(16, 64)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ygli1"]
+radius = 16.0
+height = 60.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_sr5ej"]
+radius = 16.0
+height = 64.0
+
+[node name="PlayerCar" type="CharacterBody2D"]
+motion_mode = 1
+script = ExtResource("1_bk2pb")
+drive_properties = ExtResource("2_qisp1")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_to3pb")
+region_enabled = true
+region_rect = Rect2(0, 0, 64, 128)
+
+[node name="EntityComponents" type="Node2D" parent="."]
+
+[node name="CollectorComponent" parent="EntityComponents" instance=ExtResource("4_r43so")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/CollectorComponent"]
+shape = SubResource("CapsuleShape2D_r43so")
+
+[node name="NpcPassDetector" parent="EntityComponents" instance=ExtResource("5_3tkcc")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/NpcPassDetector"]
+shape = SubResource("RectangleShape2D_ebwng")
+
+[node name="EntityPool_PickUPtext" parent="EntityComponents" node_paths=PackedStringArray("signal_client") instance=ExtResource("6_sr5ej")]
+position = Vector2(0, -8)
+item = ExtResource("7_87b2r")
+spawn_mode = 1
+signal_client = NodePath("../CollectorComponent")
+signal_name = &"cash_collected"
+
+[node name="CrashDetectionComponent" parent="EntityComponents" instance=ExtResource("8_1r0xw")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntityComponents/CrashDetectionComponent"]
+shape = SubResource("CapsuleShape2D_ygli1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_sr5ej")
+
+[node name="Player_TestComponent" type="Node2D" parent="."]
+script = ExtResource("9_1r0xw")
+
+[connection signal="npc_car_passed" from="EntityComponents/NpcPassDetector" to="EntityComponents/CollectorComponent" method="_on_npc_pass_detector_npc_car_passed"]

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dhu3j83nebrh2"]
+
+[ext_resource type="Script" uid="uid://cgo06iefwd7xi" path="res://Entities/EntityComponents/Npc_Crash_Component/npc_crash_component.gd" id="1_jmhx2"]
+
+[node name="NpcCrashComponent" type="Node"]
+script = ExtResource("1_jmhx2")

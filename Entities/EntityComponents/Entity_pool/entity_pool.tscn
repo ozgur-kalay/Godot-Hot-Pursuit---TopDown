@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://cpll8pxanbfl8"]
+
+[ext_resource type="Script" uid="uid://wrntoegkadwb" path="res://Entities/EntityComponents/Entity_pool/entity_pool.gd" id="1_58c02"]
+
+[node name="EntityPool" type="Node2D"]
+script = ExtResource("1_58c02")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
